@@ -5,7 +5,7 @@ Phase: 0 – Modular CLI-based MVP
 Version: 1.0
 Last Updated: August 23, 2025
 
-⸻
+
 
 ## 🧠 High-Level Overview
 
@@ -18,7 +18,7 @@ The system is designed around four guiding principles:
 3.	**CLI-first** — Phase 0 runs entirely from the command line for simplicity.
 4.	**Statelessness** — all processing is ephemeral, with optional caching but no persistent state required.
 
-⸻
+
 
 ## 🔄 Data Flow
 
@@ -37,7 +37,7 @@ Step-by-step:
 4.	Correlation Engine links recurring indicators across sources.
 5.	Summarizer produces human-readable and machine-parseable reports.
 
-⸻
+
 
 ## 🧱 Architectural Layers
 
@@ -53,7 +53,7 @@ Step-by-step:
 	•	abuseipdb_agent.py → fetches IP abuse reports.
 	•	urlhaus_agent.py → fetches malicious URL datasets.
 
-⸻
+
 
 ### 2. 🧊 Rate Control Layer
 	•	Purpose: Protects both GrayWire and the external providers from excessive requests.
@@ -66,7 +66,7 @@ Step-by-step:
 	•	Exposed as a middleware wrapper: RateLimiter(agent_id: str)
 	•	Wraps around agent fetch calls to enforce access rules.
 
-⸻
+
 
 ### 3. 📦 Normalization Layer
 	•	Purpose: Standardizes heterogeneous feeds into GrayWire’s canonical schema.
@@ -94,7 +94,7 @@ Step-by-step:
 	•	Downstream layers can assume strict, predictable structure.
 	•	Easy to extend by adding new fields in normalized_model.py.
 
-⸻
+
 
 ### 4. 🔗 Correlation Layer
 	•	Purpose: Identifies repeated or multi-source indicators of compromise (IOCs).
@@ -111,7 +111,7 @@ score = base_confidence + (#sources * 10)
 	•	Introduce weighted source credibility scores.
 	•	Apply clustering for campaign-level correlation.
 
-⸻
+
 
 ### 5. 📝 Summarization Layer
 	•	Purpose: Turns raw correlations into analyst-friendly intelligence.
@@ -124,7 +124,7 @@ score = base_confidence + (#sources * 10)
 	•	Highlight multi-source hits in reports.
 	•	Configurable modes: daily batch summary or incident-based run.
 
-⸻
+
 
 ## 🛠️ Deployment Structure (Phase 0)
 
@@ -152,7 +152,7 @@ graywire/
 ```
 
 
-⸻
+
 
 ## 🧪 Extensibility Principles
 
@@ -164,7 +164,7 @@ graywire/
 | Stateless Design  | No queues or threads in Phase 0; state only exists in SQLite cache.                   |
 
 
-⸻
+
 
 ## 🚧 Future Engineering Roadmap
 	•	Phase 1:
@@ -178,7 +178,7 @@ graywire/
 	•	Zero-trust feed authentication.
 	•	Full decoupled EventBus (inspired by InfraSpectre).
 
-⸻
+
 
 ## 📎 Related Files
 [`SCOPE_OF_WORK.md`](./SCOPE_OF_WORK.md) 
