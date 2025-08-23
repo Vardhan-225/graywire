@@ -1,11 +1,6 @@
 # 📜 Scope of Work — GrayWire Threat Intelligence Correlation Engine
 
-**Project:** GrayWire  
-**Owner:** Vardhan-225  
-**Phase:** 0 (Inception & MVP)  
-**Document Version:** 1.1  
-**Last Updated:** August 23, 2025  
-
+*Version 1.0 - Phase: 0 (Inception & MVP) -Last updated: August 23, 2025*
 ---
 
 ## 🔍 Objective
