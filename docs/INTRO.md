@@ -50,7 +50,7 @@ GrayWire is part of a larger cybersecurity ecosystem:
 GrayWire is open to contributors, researchers, and learners.
 
 - Clone the repo
-- Review the SCOPE_PHASE_0.md
+- Review the SCOPE_OF_WORK.md
 - Help us evolve the signal layer of modern cyber defense
 
 > _“This is where signal becomes clarity. Welcome to GrayWire.”_
