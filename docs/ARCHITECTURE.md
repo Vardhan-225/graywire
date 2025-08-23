@@ -130,25 +130,49 @@ score = base_confidence + (#sources * 10)
 
 ```
 graywire/
-├── agents/
-│   ├── abuseipdb_agent.py
-│   └── urlhaus_agent.py
-├── core/
-│   ├── rate_limiter.py
-│   ├── normalizer.py
-│   ├── correlator.py
-│   └── summarizer.py
-├── config/
-│   ├── abuseipdb.yaml
-│   └── urlhaus.yaml
-├── cache/
-│   └── sqlite.db
-├── output/
-│   ├── reports/
-│   └── json/
-├── cli.py
-├── requirements.txt
-└── main.py
+├── agents/                      # Modular threat source fetchers
+│   ├── abuseipdb_agent.py       # CTI Agent for AbuseIPDB
+│   ├── urlhaus_agent.py      	 # CTI Agent for UrlHaus
+│   ├── otx_agent.py       		 # CTI Agent for AlienVaultOTX
+│   └── base.py                  # Base class or utils for all agents
+│
+├── api/                         # (Future) External API endpoints
+│   └── __init__.py              # Placeholder for Phase 1+ (REST/gRPC)
+│
+├── config/                      # Configs per feed or global runtime
+│   └── config.yaml              # Central YAML config (Phase 0)
+│ 	└── requirements.txt		 # Central txt Config (Phase 0)
+│
+├── core/                        # Core logic for processing & correlation
+│   ├── correlator.py            # Correlation logic across agents
+│   ├── normalizer.py            # Schema harmonization logic
+│   └── rate_limiter.py          # Token buckets / burst handling
+│
+├── data/                        # Raw data, logs, future database
+│   ├── archive/                 # Store raw/unified data snapshots
+│   └── logs/                    # Logging output (errors, fetches, etc.)
+│
+├── docs/                        # Internal documentation
+│   ├── ARCHITECTURE.md
+│   ├── GRAYWIRE.md
+│   ├── SCOPE_OF_WORK.md
+│   └── USE_CASES.md
+│
+├── llm/                         # Optional summarization using LLMs
+│   └── summarizer.py            # Language-based summarizer logic
+│
+├── output/                      # Human + machine readable outputs
+│   ├── email_sender.py          # SMTP-based report dispatch
+│   ├── json_report.py           # JSON format generator
+│   └── markdown_report.py       # Human-readable Markdown summary
+│
+├── visualizer/                  # Placeholder for future dashboards
+│   └── __init__.py              # (Phase 2–3)
+│
+├── .gitignore
+├── LICENSE
+├── main.py                      # CLI runner entry point
+├── README.md
 ```
 
 
