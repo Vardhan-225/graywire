@@ -1,6 +1,6 @@
 # 📜 Scope of Work — GrayWire Threat Intelligence Correlation Engine
 
-> Version 1.0 - Phase: 0 (Inception & MVP) - Last updated: August 23, 2025*
+> Version 1.0 - Phase: 0 (Inception & MVP) - Last updated: August 23, 2025
 ---
 
 ## 🔍 Objective
