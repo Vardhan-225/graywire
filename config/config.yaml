@@ -1,0 +1,6 @@
+abuseipdb:
+  api_key: "279fab049c5be6f1b884adbc11215804605d4e80cb8748db50f24e32abbd76aa341132148cc207ae"
+  endpoint: "https://api.abuseipdb.com/api/v2/blacklist"
+  confidenceMinimum: 85
+  limit: 10
+  throttle: 1.5  # seconds

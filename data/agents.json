@@ -1,0 +1,16 @@
+[
+  {
+    "name": "NewsAgent",
+    "status": "running",
+    "last_run": "2025-08-23T05:58:12Z",
+    "report_count": 187,
+    "errors": 0
+  },
+  {
+    "name": "CVEAgent",
+    "status": "error",
+    "last_run": "2025-08-22T21:14:32Z",
+    "report_count": 0,
+    "errors": 2
+  }
+]

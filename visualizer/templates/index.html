@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">GrayWire: Live Threat Reports</h1>
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <select id="filterSource" class="form-select" style="margin-bottom:8px;">
+                <option value="">All Sources</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select id="filterIndustry" class="form-select" style="margin-bottom:8px;">
+                <option value="">All Industries</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <input type="text" id="filterTag" class="form-control" placeholder="Search by Tag">
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100" onclick="applyFilters()">Apply Filters</button>
+        </div>
+    </div>
+    <!-- Agent Health Panel -->
+    <div id="agent-panel" class="row mt-4"></div>
+    <!-- Threat Feed -->
+    <div id="reportFeed">
+        {% if reports and reports|length > 0 %}
+            {% for report in reports %}
+            <div class="card" data-id="{{ report.id }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ report.title or report.Indicator }}</h5>
+                    <p class="card-text">{{ report.summary or report.Summary }}</p>
+                    <div>
+                        {% for tag in report.tags or report.Tags %}
+                            <span class="badge bg-info text-dark">{{ tag }}</span>
+                        {% endfor %}
+                        <span class="badge bg-secondary">{{ report.source or report.Source }}</span>
+                        <span class="badge bg-warning text-dark">Confidence: {{ report.confidence or report.Confidence }}</span>
+                        <span class="badge bg-success">{{ report.target.industry if report.target else report.Industry }}</span>
+                    </div>
+                    <button class="btn btn-primary read-more mt-2" data-id="{{ report.id }}" data-bs-toggle="modal" data-bs-target="#threatModal">Read more</button>
+                    <small class="text-muted">{{ report.timestamp or report.Timestamp }}</small>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">No reports found. Run an agent to generate threat reports.</div>
+        {% endif %}
+    </div>
+</div>
+<!-- Modal Threat Drilldown -->
+<div class="modal fade" id="threatModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="threatModalLabel">Threat Report</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalContent">
+        <!-- Filled dynamically -->
+        <h6>Indicators of Compromise (IOCs)</h6>
+        <table class="table table-sm"><thead><tr><th>Type</th><th>Value</th></tr></thead><tbody id="ioc-table"></tbody></table>
+        <h6>Vulnerabilities</h6>
+        <ul id="cve-list" class="list-group mb-2"></ul>
+        <h6>MITRE Tactics & Techniques</h6>
+        <ul id="mitre-list" class="list-group mb-2"></ul>
+        <h6>Enrichment</h6>
+        <pre id="enrichment-box" class="bg-light p-2 rounded"></pre>
+        <h6>Remediation</h6>
+        <p id="remediation-text"></p>
+        <button class="btn btn-sm btn-outline-secondary" id="export-btn">Export</button>
+        <button class="btn btn-sm btn-warning" id="flag-fp-btn">Flag as False Positive</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Agent Health Panel
+fetch('/api/agents')
+  .then(res => res.json())
+  .then(agents => {
+    const panel = document.getElementById("agent-panel");
+    agents.forEach(agent => {
+      const statusClass = agent.status === 'running' ? 'success' : agent.status === 'error' ? 'danger' : 'secondary';
+      const card = `
+        <div class="col-md-4">
+          <div class="card mb-3 border-${statusClass}">
+            <div class="card-body">
+              <h5 class="card-title">${agent.name}</h5>
+              <p>Status: <span class="badge bg-${statusClass}">${agent.status}</span></p>
+              <p>Last Run: ${new Date(agent.last_run).toLocaleString()}</p>
+              <p>Reports: ${agent.report_count}</p>
+              <p>Errors: ${agent.errors}</p>
+            </div>
+          </div>
+        </div>`;
+      panel.innerHTML += card;
+    });
+  });
+// Modal Threat Drilldown
+function renderReportDetails(report) {
+  // IOCs
+  const iocTable = document.getElementById('ioc-table');
+  iocTable.innerHTML = '';
+  if (report.iocs) {
+    Object.entries(report.iocs).forEach(([type, values]) => {
+      values.forEach(val => {
+        iocTable.innerHTML += `<tr><td>${type}</td><td>${val}</td></tr>`;
+      });
+    });
+  }
+  // CVEs
+  const cveList = document.getElementById('cve-list');
+  cveList.innerHTML = '';
+  if (report.cves) {
+    report.cves.forEach(cve => {
+      cveList.innerHTML += `<li class="list-group-item">${cve.id} (${cve.severity}) <a href="${cve.link}" target="_blank">${cve.vendor}</a></li>`;
+    });
+  }
+  // MITRE
+  const mitreList = document.getElementById('mitre-list');
+  mitreList.innerHTML = '';
+  if (report.mitre) {
+    report.mitre.forEach(m => {
+      mitreList.innerHTML += `<li class="list-group-item">${m.tactic} (${m.technique}): ${m.desc}</li>`;
+    });
+  }
+  // Enrichment
+  const enrichmentBox = document.getElementById('enrichment-box');
+  enrichmentBox.textContent = '';
+  if (report.geoip) {
+    enrichmentBox.textContent += 'GeoIP:\n' + JSON.stringify(report.geoip, null, 2) + '\n';
+  }
+  if (report.whois) {
+    enrichmentBox.textContent += 'WHOIS:\n' + JSON.stringify(report.whois, null, 2) + '\n';
+  }
+  // Remediation
+  document.getElementById('remediation-text').textContent = report.remediation || '';
+  // Export/FP buttons (stub)
+  document.getElementById('export-btn').onclick = function() { alert('Export coming soon!'); };
+  document.getElementById('flag-fp-btn').onclick = function() { alert('Flagged as False Positive!'); };
+}
+function showModal(reportId) {
+  fetch(`/api/reports/${reportId}`)
+    .then(res => res.json())
+    .then(data => {
+      renderReportDetails(data);
+    });
+}
+document.addEventListener("click", function(e) {
+  if (e.target.classList.contains("read-more")) {
+    const id = e.target.dataset.id;
+    showModal(id);
+  }
+});
+// Populate dropdowns for source and industry
+var reports = JSON.parse('{{ reports|tojson|safe }}');
+const sourceSet = new Set();
+const industrySet = new Set();
+reports.forEach(r => {
+    sourceSet.add(r.source || r.Source || 'Unknown');
+    if(r.target && r.target.industry) industrySet.add(r.target.industry);
+    else if(r.Industry) industrySet.add(r.Industry);
+});
+const sourceSelect = document.getElementById('filterSource');
+sourceSet.forEach(src => {
+    const opt = document.createElement('option');
+    opt.value = src; opt.textContent = src;
+    sourceSelect.appendChild(opt);
+});
+const industrySelect = document.getElementById('filterIndustry');
+industrySet.forEach(ind => {
+    const opt = document.createElement('option');
+    opt.value = ind; opt.textContent = ind;
+    industrySelect.appendChild(opt);
+});
+function applyFilters() {
+    var source = sourceSelect.value.toLowerCase();
+    var tag = document.getElementById('filterTag').value.toLowerCase();
+    var industry = industrySelect.value.toLowerCase();
+    var cards = document.querySelectorAll('#reportFeed .card');
+    cards.forEach(function(card) {
+        var src = card.querySelector('.badge.bg-secondary').textContent.toLowerCase();
+        var tags = Array.from(card.querySelectorAll('.badge.bg-info')).map(b => b.textContent.toLowerCase());
+        var ind = card.querySelector('.badge.bg-success').textContent.toLowerCase();
+        var show = true;
+        if (source && src !== source) show = false;
+        if (tag && !tags.some(t => t.includes(tag))) show = false;
+        if (industry && ind !== industry) show = false;
+        card.style.display = show ? '' : 'none';
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Threat Analytics & Intel Visualization</h2>
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <canvas id="timelineChart"></canvas>
+    </div>
+    <div class="col-md-6 mb-4">
+        <canvas id="tagHeatmap"></canvas>
+    </div>
+    <div class="col-md-6 mb-4">
+        <canvas id="confidenceChart"></canvas>
+    </div>
+    <div class="col-md-6 mb-4">
+        <canvas id="sourcePie"></canvas>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/analytics.js"></script>
+{% endblock %}

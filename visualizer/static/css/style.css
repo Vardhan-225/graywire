@@ -1,0 +1,79 @@
+body {
+    background: #181a1b;
+    color: #e0e0e0;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+.sidebar {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #222 60%, #2c3e50 100%);
+    color: #fff;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+    padding-top: 2rem;
+}
+.sidebar h3 {
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+.sidebar .nav-link {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+.sidebar .nav-link.active, .sidebar .nav-link:hover {
+    background: #34495e;
+    color: #ffd700;
+}
+.sidebar .nav-item {
+    margin-bottom: 0.5rem;
+}
+.sidebar .toggle-btn {
+    margin-top: 2rem;
+    width: 100%;
+}
+.sidebar .agent-status {
+    font-size: 0.95rem;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    background: #23272b;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.sidebar .agent-status .badge {
+    font-size: 0.85rem;
+    margin-right: 0.5rem;
+}
+.sidebar .agent-status .status-running {
+    background: #28a745;
+}
+.sidebar .agent-status .status-error {
+    background: #dc3545;
+}
+.sidebar .agent-status .status-idle {
+    background: #6c757d;
+}
+.sidebar .agent-status .agent-name {
+    font-weight: 600;
+    color: #ffd700;
+}
+.sidebar .agent-status .last-run {
+    font-size: 0.8rem;
+    color: #b0b0b0;
+}
+@media (max-width: 900px) {
+    .sidebar {
+        min-width: 60px;
+        padding-top: 1rem;
+    }
+    .sidebar h3 {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+    .sidebar .nav-link {
+        font-size: 0.95rem;
+        padding: 0.5rem 0.5rem;
+    }
+}

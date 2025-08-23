@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Org Reputation Leaderboard</h2>
+<div class="table-responsive">
+  <table class="table table-striped table-dark" id="reputation-table">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Org/Domain</th>
+        <th>Industry</th>
+        <th>Volume</th>
+        <th>Avg Confidence</th>
+        <th>Top Tags</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- JS will inject leaderboard rows here -->
+    </tbody>
+  </table>
+</div>
+<script>
+fetch('/api/reputation')
+  .then(res => res.json())
+  .then(data => {
+    const tbody = document.querySelector('#reputation-table tbody');
+    data.leaderboard.forEach((row, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${idx + 1}</td>
+        <td>${row.org}</td>
+        <td>${row.industry}</td>
+        <td>${row.volume}</td>
+        <td>${row.avg_confidence}</td>
+        <td>${row.top_tags.join(', ')}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  });
+</script>
+{% endblock %}
