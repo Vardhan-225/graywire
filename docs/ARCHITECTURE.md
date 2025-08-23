@@ -13,28 +13,29 @@ GrayWire is an intelligent, modular Threat Intelligence Correlation Engine.
 It ingests threat data from heterogeneous feeds, enforces responsible rate-limiting, normalizes formats into a canonical schema, performs cross-source correlation, and outputs enriched intelligence for security analysts or automation systems.
 
 The system is designed around four guiding principles:
-	1.	Isolation — every layer is independent and testable.
-	2.	Swappability — components can be replaced without rewriting the entire pipeline.
-	3.	CLI-first — Phase 0 runs entirely from the command line for simplicity.
-	4.	Statelessness — all processing is ephemeral, with optional caching but no persistent state required.
+1.	**Isolation** — every layer is independent and testable.
+2.	**Swappability** — components can be replaced without rewriting the entire pipeline.
+3.	**CLI-first** — Phase 0 runs entirely from the command line for simplicity.
+4.	**Statelessness** — all processing is ephemeral, with optional caching but no persistent state required.
 
 ⸻
 
 ## 🔄 Data Flow
 
 flowchart LR
-    Agent[🔌 Source Agent] -->|Raw Feed| RateLimiter[🧊 Rate Control]
-    RateLimiter --> Normalizer[📦 Normalizer]
-    Normalizer --> Correlator[🔗 Correlation Engine]
-    Correlator --> Reporter[📝 Summarization Layer]
-    Reporter --> Output[📤 CLI Report / JSON / Email]
+
+Agent[🔌 Source Agent] -->|Raw Feed| RateLimiter[🧊 Rate Control]
+RateLimiter --> Normalizer[📦 Normalizer]
+Normalizer --> Correlator[🔗 Correlation Engine]
+Correlator --> Reporter[📝 Summarization Layer]
+Reporter --> Output[📤 CLI Report / JSON / Email]
 
 Step-by-step:
-	1.	Agent Layer pulls raw data from a CTI provider.
-	2.	Rate Control ensures feeds are not abused and provides retries/cache.
-	3.	Normalizer transforms varied inputs into a strict schema.
-	4.	Correlation Engine links recurring indicators across sources.
-	5.	Summarizer produces human-readable and machine-parseable reports.
+1.	Agent Layer pulls raw data from a CTI provider.
+2.	Rate Control ensures feeds are not abused and provides retries/cache.
+3.	Normalizer transforms varied inputs into a strict schema.
+4.	Correlation Engine links recurring indicators across sources.
+5.	Summarizer produces human-readable and machine-parseable reports.
 
 ⸻
 
