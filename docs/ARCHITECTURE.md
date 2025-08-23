@@ -141,7 +141,6 @@ graywire/
 │
 ├── config/                      # Configs per feed or global runtime
 │   └── config.yaml              # Central YAML config (Phase 0)
-│ 	└── requirements.txt		 # Central txt Config (Phase 0)
 │
 ├── core/                        # Core logic for processing & correlation
 │   ├── correlator.py            # Correlation logic across agents
@@ -174,6 +173,7 @@ graywire/
 ├── .gitignore
 ├── LICENSE
 ├── main.py                      # CLI runner entry point
+├── requirements.txt		 
 ├── README.md
 ```
 
