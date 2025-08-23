@@ -1,4 +1,4 @@
-🧩 GrayWire System Architecture
+# 🧩 GrayWire System Architecture
 
 Project: GrayWire
 Phase: 0 – Modular CLI-based MVP
@@ -7,7 +7,7 @@ Last Updated: August 23, 2025
 
 ⸻
 
-🧠 High-Level Overview
+## 🧠 High-Level Overview
 
 GrayWire is an intelligent, modular Threat Intelligence Correlation Engine.
 It ingests threat data from heterogeneous feeds, enforces responsible rate-limiting, normalizes formats into a canonical schema, performs cross-source correlation, and outputs enriched intelligence for security analysts or automation systems.
@@ -20,7 +20,7 @@ The system is designed around four guiding principles:
 
 ⸻
 
-🔄 Data Flow
+## 🔄 Data Flow
 
 flowchart LR
     Agent[🔌 Source Agent] -->|Raw Feed| RateLimiter[🧊 Rate Control]
@@ -38,9 +38,9 @@ Step-by-step:
 
 ⸻
 
-🧱 Architectural Layers
+## 🧱 Architectural Layers
 
-1. 🔌 Agent Layer
+### 1. 🔌 Agent Layer
 	•	Purpose: Responsible for fetching raw data from CTI providers.
 	•	Inputs: None — fetches on demand.
 	•	Outputs: Unstructured or semi-structured data (JSON, CSV, RSS, HTML).
@@ -54,7 +54,7 @@ Step-by-step:
 
 ⸻
 
-2. 🧊 Rate Control Layer
+### 2. 🧊 Rate Control Layer
 	•	Purpose: Protects both GrayWire and the external providers from excessive requests.
 	•	Features:
 	•	Rate-limiting algorithms: token bucket or leaky bucket.
@@ -67,10 +67,11 @@ Step-by-step:
 
 ⸻
 
-3. 📦 Normalization Layer
+### 3. 📦 Normalization Layer
 	•	Purpose: Standardizes heterogeneous feeds into GrayWire’s canonical schema.
 	•	Output Schema (MVP):
 
+```json
 {
   "indicator": "1.2.3.4",
   "type": "IP",
@@ -83,6 +84,7 @@ Step-by-step:
   "tlp": "white",
   "malware_family": "Mirai"
 }
+```
 
 	•	Validation:
 	•	Enforced by pydantic or marshmallow.
@@ -93,7 +95,7 @@ Step-by-step:
 
 ⸻
 
-4. 🔗 Correlation Layer
+### 4. 🔗 Correlation Layer
 	•	Purpose: Identifies repeated or multi-source indicators of compromise (IOCs).
 	•	Logic:
 	•	Match indicators (indicator, type).
@@ -110,7 +112,7 @@ score = base_confidence + (#sources * 10)
 
 ⸻
 
-5. 📝 Summarization Layer
+### 5. 📝 Summarization Layer
 	•	Purpose: Turns raw correlations into analyst-friendly intelligence.
 	•	Supported Formats:
 	•	Markdown (.md) — human reports.
@@ -123,8 +125,9 @@ score = base_confidence + (#sources * 10)
 
 ⸻
 
-🛠️ Deployment Structure (Phase 0)
+## 🛠️ Deployment Structure (Phase 0)
 
+```
 graywire/
 ├── agents/
 │   ├── abuseipdb_agent.py
@@ -145,22 +148,24 @@ graywire/
 ├── cli.py
 ├── requirements.txt
 └── main.py
+```
 
 
 ⸻
 
-🧪 Extensibility Principles
+## 🧪 Extensibility Principles
 
-Principle	Strategy
-Modular Agents	All agents share a fetcher contract (fetch() -> List[RawItem]).
-Pluggable Schema	Add fields in normalized_model.py and update parsing logic.
-CLI-first MVP	End-to-end testing without infrastructure overhead.
-Stateless Design	No queues or threads in Phase 0; state only exists in SQLite cache.
+| Principle         | Strategy                                                                              |
+|-------------------|---------------------------------------------------------------------------------------|
+| Modular Agents    | All agents share a fetcher contract (`fetch() -> List[RawItem]`).                     |
+| Pluggable Schema  | Add fields in `normalized_model.py` and update parsing logic.                         |
+| CLI-first MVP     | End-to-end testing without infrastructure overhead.                                   |
+| Stateless Design  | No queues or threads in Phase 0; state only exists in SQLite cache.                   |
 
 
 ⸻
 
-🚧 Future Engineering Roadmap
+## 🚧 Future Engineering Roadmap
 	•	Phase 1:
 	•	Agent-as-a-Service (gRPC-based microservices).
 	•	Storage abstraction (PostgreSQL, Redis).
@@ -174,7 +179,7 @@ Stateless Design	No queues or threads in Phase 0; state only exists in SQLite ca
 
 ⸻
 
-📎 Related Files
+## 📎 Related Files
 	•	[`SCOPE_OF_WORK.md`](./SCOPE_OF_WORK.md) 
 	•	[`USE_CASES.md`](./USE_CASES.md) 
 
