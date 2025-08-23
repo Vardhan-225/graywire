@@ -181,6 +181,6 @@ graywire/
 ⸻
 
 ## 📎 Related Files
-	•	[`SCOPE_OF_WORK.md`](./SCOPE_OF_WORK.md) 
-	•	[`USE_CASES.md`](./USE_CASES.md) 
+[`SCOPE_OF_WORK.md`](./SCOPE_OF_WORK.md) 
+[`USE_CASES.md`](./USE_CASES.md) 
 
