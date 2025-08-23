@@ -148,9 +148,11 @@ graywire/
 │   ├── normalizer.py            # Schema harmonization logic
 │   └── rate_limiter.py          # Token buckets / burst handling
 │
-├── data/                        # Raw data, logs, future database
-│   ├── archive/                 # Store raw/unified data snapshots
-│   └── logs/                    # Logging output (errors, fetches, etc.)
+├── data/                        # Raw data, logs, archive, correlated future database
+│   ├── archive/                 
+│   └── correlated/              
+│   └── logs/                    
+│   └── normalized/              
 │
 ├── docs/                        # Internal documentation
 │   ├── ARCHITECTURE.md
